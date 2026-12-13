@@ -1,0 +1,8 @@
+{
+  "name": "FormatForge",
+  "description": "All-in-one privacy-first online utility platform for PDF tools, image processing, QR codes, text analysis, and everyday calculators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
