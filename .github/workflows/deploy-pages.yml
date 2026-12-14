@@ -24,16 +24,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
+          cache: npm
       - name: Install dependencies
-        run: bun install --frozen-lockfile
-        working-directory: craft
+        run: npm ci --legacy-peer-deps
       - name: Build site
         run: npm run build
-        working-directory: craft
       - name: Support direct route visits
-        run: cp craft/dist/index.html craft/dist/404.html
+        run: cp dist/index.html dist/404.html
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -41,7 +38,7 @@ jobs:
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: craft/dist
+          path: dist
 
   deploy:
     environment:
